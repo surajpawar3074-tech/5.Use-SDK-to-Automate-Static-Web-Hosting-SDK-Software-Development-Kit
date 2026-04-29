@@ -53,3 +53,7 @@ Python Script → Boto3 → S3 Bucket → Static Website Hosting → Public URL
 
 <img width="1204" height="344" alt="Screenshot 2026-04-29 154728" src="https://github.com/user-attachments/assets/813e68d2-b007-43eb-9122-85f0ddaf1c94" />
 
+## Conclusion
+
+This project shows how static websites can be quickly deployed and automated using AWS S3 and Python, making hosting simple and efficient.
+
