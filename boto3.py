@@ -34,4 +34,32 @@
 •	def upload_files():
 •	    print("Uploading files...")
 •	    for file in os.listdir(WEBSITE_FOLDER):
-•	        if file.endswith((".html", ".css", ".js")):
+•	        if file.endswith((".html", ".css", •	            
+          s3.upload_file(
+•	                file,
+•	                BUCKET_NAME,
+•	                file,
+•	                ExtraArgs={'ContentType': get_content_type(file)}
+•	            )
+•	            print(f"Uploaded: {file}")
+•	    print("✅ Upload complete")
+•	
+•	# 🔹 Helper: Content Type
+•	def get_content_type(filename):
+•	    if filename.endswith(".html"):
+•	        return "text/html"
+•	    elif filename.endswith(".css"):
+•	        return "text/css"
+•	    elif filename.endswith(".js"):
+•	        return "application/javascript"
+•	    return "binary/octet-stream"
+•	
+•	# 🔹 MAIN
+•	create_bucket()
+•	enable_website()
+•	
+•	upload_files()
+•	
+•	print(f"\n🌍 Website URL:")
+•	print(f"http://{BUCKET_NAME}.s3-website-{REGION}.amazonaws.com")
+".js")):
